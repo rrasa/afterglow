@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#24172a" />
+    <link rel="icon" href="data:," />
+    <title>Afterglow — Ruang Fokus</title>
+  </head>
+  <body>
+    <canvas
+      id="room"
+      aria-label="Kamar 3D. Geser untuk melihat sekeliling."
+    ></canvas>
+    <header>
+      <div class="brand"><i data-lucide="sunset"></i>Afterglow</div>
+      <div class="top">
+        <button id="lamp" aria-label="Lampu meja" aria-pressed="true">
+          <i data-lucide="lamp-desk"></i></button
+        ><button id="full" aria-label="Layar penuh">
+          <i data-lucide="maximize"></i>
+        </button>
+      </div>
+    </header>
+    <div id="pins"></div>
+    <div id="toast" role="status"></div>
+    <aside hidden>
+      <div class="heading">
+        <h2></h2>
+        <button id="close" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <section id="sound">
+        <div class="song">
+          <button id="play" aria-label="Putar musik">
+            <i data-lucide="play"></i>
+          </button>
+          <div>
+            <b id="track">Amber Keys</b><small>Afterglow · Lo-fi</small>
+          </div>
+          <button id="next" aria-label="Lagu berikutnya">
+            <i data-lucide="skip-forward"></i>
+          </button>
+        </div>
+        <label>Musik<input id="volume" type="range" value="55" /></label
+        ><label>Hujan<input id="rain" type="range" value="35" /></label
+        ><label>Angin<input id="wind" type="range" value="0" /></label
+        ><button id="audio" class="wide">Aktifkan suara alam</button>
+      </section>
+      <section id="focus">
+        <div class="choices">
+          <button data-min="25">Fokus</button
+          ><button data-min="5">Istirahat</button
+          ><button data-min="15">Jeda panjang</button>
+        </div>
+        <div id="digits">25:00</div>
+        <div class="choices">
+          <button id="start" class="wide">Mulai</button
+          ><button id="reset" aria-label="Ulangi timer">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+      </section>
+      <section id="notes">
+        <textarea
+          maxlength="4000"
+          placeholder="Tulis ide atau daftar tugasmu…"
+          aria-label="Catatan"
+        ></textarea
+        ><small id="saved">Tersimpan di perangkat ini</small>
+      </section>
+      <section id="mood">
+        <div class="choices">
+          <button data-sky="0">Pagi</button><button data-sky="1">Senja</button
+          ><button data-sky="2">Malam</button>
+        </div>
+        <button id="weather" class="wide">Hujan</button
+        ><label
+          >Warna lampu<input type="color" id="hue" value="#ffab58" /></label
+        ><label
+          >Warna bantal<input type="color" id="fabric" value="#a45b72"
+        /></label>
+      </section>
+      <section id="cat">
+        <p id="catLabel">Mochi sedang tidur.</p>
+        <button class="wide" id="walk">Ajak jalan</button
+        ><button class="wide" id="pet">Elus Mochi</button>
+      </section>
+    </aside>
+    <footer>
+      <nav>
+        <button data-panel="sound">
+          <i data-lucide="headphones"></i>Suara
+        </button>
+        <button data-panel="focus"><i data-lucide="timer"></i>Fokus</button>
+        <button data-panel="notes">
+          <i data-lucide="notebook-pen"></i>Catatan
+        </button>
+        <button data-panel="mood">
+          <i data-lucide="cloud-moon"></i>Suasana
+        </button>
+        <button data-panel="cat"><i data-lucide="cat"></i>Mochi</button>
+      </nav>
+    </footer>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

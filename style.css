@@ -1,0 +1,308 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #24172a;
+  color: #fff5e3;
+  font:
+    15px "DM Sans Variable",
+    sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+#room {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  touch-action: none;
+  cursor: grab;
+}
+#room:active {
+  cursor: grabbing;
+}
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#130d2399, transparent 21%, transparent 72%, #100c1bd9),
+    radial-gradient(ellipse at center, transparent 45%, #120a202e);
+}
+header,
+footer,
+#pins,
+aside,
+#toast {
+  position: fixed;
+  z-index: 1;
+}
+header,
+.top,
+.brand,
+nav,
+footer,
+button,
+.heading,
+.choices,
+.song,
+label {
+  display: flex;
+  align-items: center;
+}
+header {
+  top: max(25px, env(safe-area-inset-top));
+  left: 3vw;
+  right: 3vw;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.brand {
+  font: 39px "Instrument Serif";
+  letter-spacing: -1px;
+  gap: 10px;
+  text-shadow: 0 1px 8px #2d162e;
+}
+.brand svg {
+  width: 38px;
+  height: 38px;
+  color: #ffce90;
+  stroke-width: 1.6;
+}
+.top {
+  gap: 9px;
+  pointer-events: auto;
+}
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  border-radius: 30px;
+  border: 0;
+  background: transparent;
+  min-width: 40px;
+  min-height: 40px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+button:hover {
+  background: #ffffff20;
+  transform: translateY(-2px);
+}
+button:focus-visible {
+  outline: 2px solid #ffc997;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.7;
+}
+.top button,
+nav,
+aside,
+#toast,
+.pin {
+  background: #241b2bd9;
+  backdrop-filter: blur(20px);
+  border: 1px solid #ffe1c44a;
+  box-shadow: 0 8px 28px #120c1b38;
+}
+footer {
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  justify-content: center;
+  pointer-events: none;
+}
+nav {
+  padding: 7px;
+  border-radius: 28px;
+  gap: 3px;
+  pointer-events: auto;
+}
+nav button {
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 550;
+  width: 82px;
+  height: 65px;
+  border-radius: 21px;
+}
+nav svg {
+  width: 24px;
+  height: 24px;
+}
+button[aria-pressed="true"],
+.wide,
+#play {
+  background: #ffce99;
+  color: #392437;
+}
+.top button[aria-pressed="true"] {
+  color: #ffdb9b;
+  background: #593d3dce;
+}
+aside {
+  width: min(364px, 94vw);
+  bottom: 126px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 19px 22px 23px;
+  border-radius: 25px;
+  max-height: calc(100dvh - 150px);
+  overflow: auto;
+  background: #271e30f5;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+h2 {
+  margin: 0;
+  font: 32px "Instrument Serif";
+}
+section[hidden],
+[hidden] {
+  display: none;
+}
+.choices,
+.song {
+  gap: 8px;
+}
+.choices button {
+  flex: 1;
+  background-color: #ffffff12;
+  border-radius: 15px;
+  font-size: 13px;
+  padding: 8px;
+}
+.choices [aria-pressed="true"],
+.choices .wide {
+  background: #ffce99;
+}
+.wide {
+  width: 100%;
+  font-weight: 650;
+  margin-top: 13px;
+}
+.choices .wide {
+  margin: 0;
+  flex: 4;
+}
+#digits {
+  font-size: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin: 12px;
+}
+textarea {
+  width: 100%;
+  height: 155px;
+  background: #fff1cf;
+  color: #442f38;
+  resize: none;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  user-select: text;
+  line-height: 1.65;
+  font-size: 16px;
+}
+small {
+  display: block;
+  color: #cebbce;
+  font-size: 12px;
+  margin-top: 5px;
+}
+label {
+  justify-content: space-between;
+  margin: 17px 0 0;
+}
+input {
+  width: 58%;
+  accent-color: #ffca8c;
+}
+input[type="color"] {
+  width: 56px;
+  border: 0;
+  background: none;
+}
+.song {
+  padding: 12px;
+  background: #ffffff0f;
+  border-radius: 18px;
+  gap: 15px;
+}
+#next {
+  margin-left: auto;
+}
+#toast {
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  padding: 10px 17px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+#toast:empty {
+  display: none;
+}
+#pins {
+  inset: 0;
+  pointer-events: none;
+}
+.pin {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  min-width: 35px;
+  min-height: 35px;
+  color: #ffe6bd;
+  background: #312337aa;
+}
+.pin:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+.pin svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 540px) {
+  nav {
+    width: 94%;
+    padding: 5px;
+    gap: 0;
+  }
+  nav button {
+    width: 20%;
+    height: 59px;
+    font-size: 11px;
+  }
+  .brand {
+    font-size: 32px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  .top {
+    gap: 5px;
+  }
+  aside {
+    bottom: 112px;
+  }
+  header {
+    left: 5vw;
+    right: 5vw;
+  }
+  .pin {
+    min-width: 32px;
+    min-height: 32px;
+  }
+}
